@@ -901,7 +901,7 @@
     const slotT = $('.atp-slot-together', r);
     if (slotT && slotT.classList.contains('is-empty')) {
       const rated = t => /\d+(?:[.,]\d+)?\s*\/\s*10/.test(t);
-      const tg = e => /спільн\w*\s+перегляд|дивитис[ья]\s+разом/i.test(e.textContent) && e.textContent.length < 600 && !rated(e.textContent) && !!e.querySelector('button, a, [onclick]');
+      const tg = e => /спільн[а-яіїєґ]*\s+перегляд|дивитис[ья]\s+разом/i.test(e.textContent) && e.textContent.length < 600 && !rated(e.textContent) && !!e.querySelector('button, a, [onclick]');
       let el = find(tg);
       if (!el) for (const m of $$('.atp-watch .atp-moved', r)) {
         if (m.closest('.atp-slot-together')) continue;
@@ -912,7 +912,7 @@
         const stop = p => !p || p.hasAttribute('data-atp-hidden') || p.classList.contains('atp-moved') || rated(p.textContent) || p.textContent.length >= 700;
         while (!stop(el.parentElement)) el = el.parentElement;
         slotT.classList.remove('is-empty');
-        for (const t of [el, ...el.getElementsByTagName('*')]) if (t.children.length === 0 && /^\s*спільн\w*\s+перегляд\s*$/i.test(t.textContent)) t.setAttribute('data-atp-dup', '');
+        for (const t of [el, ...el.getElementsByTagName('*')]) if (t.children.length === 0 && /^\s*спільн[а-яіїєґ]*\s+перегляд\s*$/i.test(t.textContent)) t.setAttribute('data-atp-dup', '');
         slotT.append(h('div', { class: 'atp-head' }, h('h2', {}, 'Спільний перегляд')), h('div', { class: 'atp-together atp-moved' }, take(el)));
         recolor(slotT);
       }
@@ -1185,7 +1185,8 @@
     const dm = full.match(DATE_RE);
     const com = (full.match(/(\d+)\s*ком/i) || [])[1] || '';
     const views = ((full.match(/переглядів\s*:?\s*([\d\s]+)/i) || [])[1] || '').trim();
-    const rating = (full.match(/(\d+(?:[.,]\d)?)\s*\/\s*10/) || [])[1] || '';
+    const rm = full.match(/(\d+(?:[.,]\d)?)\s*\/\s*10(?:\s*\((\d+)\))?/) || [];
+    const rating = rm[1] ? rm[1] + (rm[2] ? ` (${rm[2]})` : '') : '';
     const author = ((full.match(/(?:релізер|автор)\s*:\s*([^\n]{2,40}?)(?=\s+(?:категорія|переглядів|\d+\s*ком)|$)/i) || [])[1] || '').trim();
     const STOP = /релізер|автор|переглядів|рейтинг|ком\.|детальніше|читати/i;
     let cats = linksBetween(el, /категорія/i, STOP).filter(c => !/детальніше|читати|далі|повністю/i.test(c.label) && c.href !== (tA && tA.href)).slice(0, 3);
