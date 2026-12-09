@@ -1110,6 +1110,7 @@
       );
     })();
     const franchise = parseFranchise(content, info);
+    const torrent = $$('a[href]', content).find(a => /торрент|torrent/i.test(txt(a)) || /\.torrent(\?|$)/i.test(a.getAttribute('href')));
 
     const hero = h('div', { class: 'atp-watch-hero' },
       posterSrc ? h('div', { class: 'atp-watch-bg', style: `background-image:url("${posterSrc}")` }) : null,
@@ -1133,6 +1134,7 @@
           h('div', { class: 'atp-hero-actions' },
             player ? h('a', { class: 'atp-btn is-primary', href: '#atp-player', onclick: e => { e.preventDefault(); $('#atp-player').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, icon('play'), h('span', {}, 'Дивитись')) : null,
             trailer ? h('a', { class: 'atp-btn', href: trailer.href, target: '_blank', rel: 'noopener' }, h('span', {}, 'Трейлер')) : null,
+            torrent ? h('a', { class: 'atp-btn', href: torrent.href, target: '_blank', rel: 'noopener' }, h('span', {}, 'Торрент')) : null,
             h('span', { class: 'atp-spacer' }),
             share
           ),

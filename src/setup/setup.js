@@ -27,7 +27,7 @@ async function tick() {
 
 (async () => {
   const { os } = await api.runtime.getPlatformInfo().catch(() => ({ os: 'linux' }));
-  const fam = os === 'win' ? 'win' : os === 'mac' ? 'mac' : 'linux';
+  const fam = os === 'win' ? 'win' : os === 'linux' || os === 'openbsd' ? 'linux' : 'mac';
   document.querySelectorAll('[data-os]').forEach(el => { el.hidden = !el.dataset.os.split(' ').includes(fam); });
   const file = fam === 'win' ? '"%USERPROFILE%\\Downloads\\anitube_bridge.py"' : '~/Downloads/anitube_bridge.py';
   const py = fam === 'win' ? 'py' : 'python3';
