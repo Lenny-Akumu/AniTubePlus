@@ -1434,7 +1434,7 @@
     if (parseFloat(cs.borderTopWidth) > 0 && bd !== null && bd > 0.6) el.setAttribute('data-atp-rbd', '');
   }
   function recolor(root) {
-    if (!root || root.nodeType !== 1) return;
+    if (!root || root.nodeType !== 1 || root.closest('[data-atp-room]')) return;
     paint(root);
     const all = root.getElementsByTagName('*');
     for (let i = 0; i < all.length && i < 3000; i++) paint(all[i]);
@@ -1453,9 +1453,32 @@
     }
   }
 
+  const roomText = x => x.length < 40000 && /чат/i.test(x) && /глядачі/i.test(x) && /лог/i.test(x) && /хост|серія/i.test(x);
+  const ROOM_STOP = '#atp-root, .atp-watch, .atp-watch-sec, .atp-slot-together, .atp-together, .atp-moved, [data-atp-hidden]';
+  function claimRoom(n) {
+    if (n.nodeType !== 1 || n.closest('[data-atp-room]') || /^(SCRIPT|STYLE|LINK)$/.test(n.tagName)) return false;
+    if (!roomText(n.textContent)) {
+      let a = n.parentElement;
+      while (a && a !== document.body && !a.matches(ROOM_STOP) && !roomText(a.textContent)) a = a.parentElement;
+      if (!a || a === document.body || a.matches(ROOM_STOP)) return false;
+      n = a;
+    }
+    let el = n;
+    for (let d = 0; d < 12; d++) {
+      const c = [...el.children].find(k => roomText(k.textContent));
+      if (!c || c.matches(ROOM_STOP)) break;
+      el = c;
+    }
+    el.setAttribute('data-atp-room', '');
+    for (const x of [el, ...el.getElementsByTagName('*')]) ['data-atp-ext', 'data-atp-rb', 'data-atp-rb2', 'data-atp-rc', 'data-atp-rbd', 'data-atp-head'].forEach(a => x.removeAttribute(a));
+    if (el.parentElement !== document.body) document.body.appendChild(el);
+    return true;
+  }
+
   function watchExternal() {
     const mark = n => {
       if (n.nodeType !== 1 || n.id === 'atp-root' || n.hasAttribute('data-atp-hidden') || /^(SCRIPT|STYLE|LINK)$/.test(n.tagName)) return;
+      if (n.hasAttribute('data-atp-room') || claimRoom(n)) return;
       n.setAttribute('data-atp-ext', '');
       idle(() => recolor(n));
     };
@@ -1466,9 +1489,10 @@
     });
     mo.observe(document.body, { childList: true });
     observers.push(mo);
-    let q = new Set(), t;
+    let q = new Set(), t, rq = new Set(), rt;
     const deep = new MutationObserver(list => {
-      for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && n.closest && n.closest('[data-atp-ext]')) q.add(n);
+      for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && n.closest) { if (!n.closest('[data-atp-room]')) { rq.add(n); if (n.closest('[data-atp-ext]')) q.add(n); } }
+      if (rq.size) { clearTimeout(rt); rt = setTimeout(() => { const r = rq; rq = new Set(); if (!document.querySelector('.atp-watch')) return; r.forEach(x => { if (x.isConnected) claimRoom(x); }); }, 200); }
       if (q.size) { clearTimeout(t); t = setTimeout(() => { const qq = q; q = new Set(); qq.forEach(recolor); }, 120); }
     });
     deep.observe(document.body, { childList: true, subtree: true });
@@ -1484,7 +1508,7 @@
       if (style === null) node.removeAttribute('style'); else node.setAttribute('style', style);
     }
     moved = [];
-    const attrs = ['data-atp-hidden', 'data-atp-ext', 'data-atp-head', 'data-atp-rb', 'data-atp-rb2', 'data-atp-rc', 'data-atp-rbd'];
+    const attrs = ['data-atp-hidden', 'data-atp-ext', 'data-atp-room', 'data-atp-head', 'data-atp-rb', 'data-atp-rb2', 'data-atp-rc', 'data-atp-rbd'];
     $$(attrs.map(a => `[${a}]`).join(',')).forEach(el => attrs.forEach(a => el.removeAttribute(a)));
     const r = $('#atp-root');
     if (r) r.remove();
