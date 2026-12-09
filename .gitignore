@@ -1,0 +1,5 @@
+dist/
+shots/
+__pycache__/
+*.pem
+.DS_Store

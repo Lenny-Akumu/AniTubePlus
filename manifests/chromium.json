@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "AniTube+",
+  "version": "1.11.0",
+  "description": "Сучасний дизайн для AniTube: теми, розкладки, рідке скло і статус у Discord.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "*://anitube.in.ua/*",
+    "*://*.anitube.in.ua/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AniTube+",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://anitube.in.ua/*",
+        "*://*.anitube.in.ua/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1kmMSscK6P+UZcitysk5L7KcVK4CkCeJlhpNWjHiF2MOIi9ttUJFGw4C9Vtb6p+utmMqYPOfBo6wTpU4gm98PBAPKJTxdeXHbaxTYDtLh9529wBCTHS90ZgSCPqGuTU7m70hQkYqNRMVBrXkjcRBKybkJNI0rCQaC3vRq9H9Ir6DWWIuYdSv1ZifjaFHIEy3n6PnzYNHiOb5KAh0eR/tqj/G2FsfnEzaUJCzczKi53M6A7vtzndksph5XWxdGo+Tyz2PztBoBAq9KSggNhzDCX0vG9eFjW2ATQRBunDn7bmqaLF5EuHnwDdOpgNcLiOYHHp27Vl61P57imA5JMHvtwIDAQAB"
+}
