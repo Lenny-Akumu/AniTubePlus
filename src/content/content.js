@@ -1573,7 +1573,10 @@
             (() => {
               const don = $$('a[href]').find(x => !x.closest('#atp-root') && /підтримай|донат|monobank|send\.monobank|patreon|buymeacoffee/i.test(txt(x) + ' ' + x.href) && txt(x).length < 60);
               const fb = $$('a[href]').find(x => !x.closest('#atp-root') && /do=feedback/i.test(x.href));
+              const seenH = new Set();
+              const extra = $$('a[href]').filter(x => !x.closest('#atp-root') && (x.closest('.footer, footer') && /інформація|календар|правила|реклам|контакт|угода/i.test(txt(x)) || /do=lostpassword/i.test(x.getAttribute("href"))) && txt(x).length < 40 && x !== fb && !seenH.has(x.href) && seenH.add(x.href)).slice(0, 5);
               return h('span', { class: 'atp-foot-links' },
+                ...extra.map(x => h('a', { href: x.href }, /lostpassword/i.test(x.href) ? "Відновити пароль" : txt(x))),
                 fb ? h('a', { href: fb.href }, 'Зворотний зв\'язок') : null,
                 don ? h('a', { class: 'atp-pill', href: don.href, target: '_blank', rel: 'noopener' }, '💛 ' + (txt(don) || 'Підтримати сайт')) : null
               );

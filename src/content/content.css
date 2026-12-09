@@ -581,6 +581,8 @@ html.atp-navc.atp-island[data-atp-nav="bottom"] #atp-root .atp-bar { max-width: 
   #atp-root .atp-hero-poster { width: 140px; }
   #atp-root .atp-hero-title { font-size: 24px; }
   #atp-root .atp-nav { display: none; }
+  html.atp-navc.atp-island[data-atp-nav] #atp-root .atp-header { width: auto; max-width: none; }
+  html.atp-navc.atp-island[data-atp-nav] #atp-root .atp-search { flex: 1 1 auto; margin-left: 0; min-width: 0; }
   #atp-root .atp-wrap { padding: 0 14px; }
   #atp-root .atp-bar { gap: 10px; }
   #atp-root .atp-logo > span:last-child { display: none; }
@@ -1069,7 +1071,7 @@ html.atp-glass #atp-root .atp-form-card { background: linear-gradient(155deg, va
 #atp-root .atp-rate { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--elev) 55%, transparent); border: 1px solid var(--border); }
 #atp-root .atp-rate-k { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 #atp-root .atp-rate-in { justify-content: flex-start; overflow: visible; flex: 1; min-width: 0; }
-#atp-root .atp-rate-in * { background-color: transparent !important; border-color: transparent !important; }
+#atp-root .atp-rate-in * { background-color: transparent !important; border-color: transparent !important; color: var(--text) !important; }
 #atp-root .atp-rate-in [class*="rate" i] > div:last-child, #atp-root .atp-rate-in [style*="background"] { border-radius: 10px; }
 
 /* franchise */
