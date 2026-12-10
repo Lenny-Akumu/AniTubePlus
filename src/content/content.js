@@ -593,6 +593,7 @@
     );
     const rnd = $$('a[href]').find(a => /random|rand/i.test(a.getAttribute('href')) || /випадков|random/i.test(a.title));
     const actions = h('div', { class: 'atp-actions' },
+      h('span', { class: 'atp-bell-slot' }),
       rnd ? h('a', { class: 'atp-icon-btn', href: rnd.href, title: 'Випадкове аніме', html: ICON.shuffle }) : null,
       auth.logged
         ? [
@@ -1453,6 +1454,35 @@
     }
   }
 
+  const BELL_RE = /bell|notif|onesignal|webpush|pushalert|pushwoosh|izooto|gravitec|subscribe/i;
+  function isBell(n) {
+    if (n.nodeType !== 1 || n.id === 'atp-root' || n.hasAttribute('data-atp-bell') || /^(SCRIPT|STYLE|LINK|IFRAME)$/.test(n.tagName)) return false;
+    const cs = getComputedStyle(n);
+    if (cs.position !== 'fixed') return false;
+    const r = n.getBoundingClientRect();
+    if (r.width < 24 || r.width > 140 || r.height < 24 || r.height > 140) return false;
+    if ((n.textContent || '').trim().length > 6) return false;
+    if (!n.querySelector('svg, img, i, canvas') && cs.backgroundImage === 'none') return false;
+    return BELL_RE.test(n.id + ' ' + n.className + ' ' + n.outerHTML.slice(0, 1500));
+  }
+  function adoptBell(n) {
+    const slot = $('#atp-root .atp-bell-slot');
+    if (!slot) return false;
+    n.removeAttribute('data-atp-hidden');
+    n.removeAttribute('data-atp-ext');
+    n.setAttribute('data-atp-bell', '');
+    slot.append(n);
+    const tag = () => [...n.getElementsByTagName('*')].forEach(e => {
+      if (!e.children.length && /^\d{1,3}\+?$/.test((e.textContent || '').trim())) e.setAttribute('data-atp-badge', '');
+    });
+    tag();
+    const mo = new MutationObserver(tag);
+    mo.observe(n, { childList: true, subtree: true, characterData: true });
+    observers.push(mo);
+    return true;
+  }
+  function scanBells() { [...document.body.children].forEach(n => { if (isBell(n)) adoptBell(n); }); }
+
   const roomText = x => x.length < 40000 && /чат/i.test(x) && /глядачі/i.test(x) && /лог/i.test(x) && /хост|серія/i.test(x);
   const ROOM_STOP = '#atp-root, .atp-watch, .atp-watch-sec, .atp-slot-together, .atp-together, .atp-moved, [data-atp-hidden]';
   function claimRoom(n) {
@@ -1478,10 +1508,13 @@
   function watchExternal() {
     const mark = n => {
       if (n.nodeType !== 1 || n.id === 'atp-root' || n.hasAttribute('data-atp-hidden') || /^(SCRIPT|STYLE|LINK)$/.test(n.tagName)) return;
+      if (isBell(n) && adoptBell(n)) return;
       if (n.hasAttribute('data-atp-room') || claimRoom(n)) return;
       n.setAttribute('data-atp-ext', '');
       idle(() => recolor(n));
     };
+    scanBells();
+    timers.push(setTimeout(scanBells, 1500), setTimeout(scanBells, 4000));
     [...document.body.children].forEach(n => { if (!n.hasAttribute('data-atp-hidden') && n.id !== 'atp-root' && getComputedStyle(n).position === 'fixed') mark(n); });
     const mo = new MutationObserver(list => {
       for (const m of list) for (const n of m.addedNodes) mark(n);
@@ -1508,8 +1541,9 @@
       if (style === null) node.removeAttribute('style'); else node.setAttribute('style', style);
     }
     moved = [];
-    const attrs = ['data-atp-hidden', 'data-atp-ext', 'data-atp-room', 'data-atp-head', 'data-atp-rb', 'data-atp-rb2', 'data-atp-rc', 'data-atp-rbd'];
+    const attrs = ['data-atp-hidden', 'data-atp-ext', 'data-atp-room', 'data-atp-badge', 'data-atp-head', 'data-atp-rb', 'data-atp-rb2', 'data-atp-rc', 'data-atp-rbd'];
     $$(attrs.map(a => `[${a}]`).join(',')).forEach(el => attrs.forEach(a => el.removeAttribute(a)));
+    $$('.atp-bell-slot > *').forEach(b => { b.removeAttribute('data-atp-bell'); document.body.appendChild(b); });
     const r = $('#atp-root');
     if (r) r.remove();
     modal = null;

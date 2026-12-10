@@ -360,7 +360,7 @@ CHROMIUM_DIRS = ["google-chrome", "google-chrome-beta", "google-chrome-unstable"
                  "opera-developer", "BraveSoftware/Brave-Browser", "microsoft-edge", "vivaldi", "yandex-browser", "thorium", "google-chrome-for-testing"]
 MAC_CHROMIUM = ["Google/Chrome", "Chromium", "com.operasoftware.Opera", "com.operasoftware.OperaGX",
                 "BraveSoftware/Brave-Browser", "Microsoft Edge", "Vivaldi"]
-FIREFOX_DIRS = ["~/.mozilla/native-messaging-hosts", "~/.librewolf/native-messaging-hosts", "~/.waterfox/native-messaging-hosts"]
+FIREFOX_DIRS = ["~/.mozilla/native-messaging-hosts", "~/.librewolf/native-messaging-hosts", "~/.waterfox/native-messaging-hosts", "~/.zen/native-messaging-hosts", "~/.floorp/native-messaging-hosts"]
 WIN_KEYS = [r"Software\Google\Chrome", r"Software\Chromium", r"Software\Opera Software", r"Software\BraveSoftware\Brave-Browser",
             r"Software\Microsoft\Edge", r"Software\Vivaldi"]
 

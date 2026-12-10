@@ -1166,3 +1166,12 @@ html.atp-on [data-atp-ext] input:not([type="checkbox"]):not([type="radio"]):not(
 #atp-root .atp-comments [class*="comment" i] a { color: var(--accent) !important; }
 #atp-root .atp-friend img { object-fit: contain; border: 0 !important; border-radius: 12px; }
 html.atp-dark #atp-root form img[src*="captcha" i], html.atp-dark #atp-root form img[src*="antibot" i] { border: 0 !important; border-radius: 10px; }
+
+/* bell */
+#atp-root .atp-bell-slot { display: inline-flex; flex: none; }
+#atp-root .atp-bell-slot:empty { display: none; }
+#atp-root .atp-bell-slot > * { position: relative !important; inset: auto !important; transform: none !important; margin: 0 !important; width: 40px !important; height: 40px !important; min-width: 0 !important; display: grid !important; place-items: center; border-radius: 12px !important; box-shadow: none !important; background: var(--elev) !important; border: 1px solid var(--border) !important; z-index: 1 !important; overflow: visible !important; }
+#atp-root .atp-bell-slot > * :where(svg, img, canvas) { width: 20px !important; height: 20px !important; max-width: none !important; position: static !important; transform: none !important; margin: 0 !important; }
+#atp-root .atp-bell-slot > * svg, #atp-root .atp-bell-slot > * svg * { fill: var(--text) !important; }
+#atp-root .atp-bell-slot [data-atp-badge] { position: absolute !important; top: -6px !important; right: -6px !important; left: auto !important; bottom: auto !important; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #ff5a5f !important; color: #fff !important; font: 700 10px/17px system-ui, sans-serif !important; text-align: center; box-shadow: none !important; transform: none !important; margin: 0 !important; }
+html[data-atp-nav="left"] #atp-root .atp-actions > .atp-bell-slot, html[data-atp-nav="right"] #atp-root .atp-actions > .atp-bell-slot { grid-column: 1 / -1; }
