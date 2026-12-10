@@ -26,7 +26,7 @@
 | Браузер | Файл | Як поставити |
 |---|---|---|
 | Chrome, Edge, Brave, Opera, Opera GX, Vivaldi | `AniTube-plus-<версія>-chromium.zip` | Розпакуй архів. Відкрий сторінку розширень (`chrome://extensions`, `edge://extensions`, `opera://extensions`), увімкни режим розробника, натисни «Завантажити розпаковане» і вибери розпаковану папку |
-| Firefox | `AniTube-plus-<версія>-firefox.zip` | `about:debugging` → «Цей Firefox» → «Завантажити тимчасовий додаток» → вибери zip або `manifest.json` з нього. Тимчасово: після перезапуску браузера доведеться додати знову, поки розширення нема в Firefox Add-ons |
+| Firefox і браузери на його основі: Zen, LibreWolf, Waterfox, Floorp (потрібна база Firefox 140+) | `AniTube-plus-<версія>-firefox.zip` | `about:debugging` → «Цей Firefox» → «Завантажити тимчасовий додаток» → вибери zip або `manifest.json` з нього. Тимчасово: після перезапуску браузера доведеться додати знову, поки розширення нема в Firefox Add-ons |
 | Windows, для статусу в Discord | `AniTube-Bridge-Setup.cmd` | Двічі клацни по файлу |
 | Linux, для статусу в Discord | `AniTube-Bridge-Setup.sh` | `bash AniTube-Bridge-Setup.sh` |
 | macOS, для статусу в Discord | `anitube_bridge.py` | `python3 anitube_bridge.py` |
