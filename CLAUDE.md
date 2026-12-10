@@ -13,6 +13,7 @@
 - `src/content/content.css` — всі стилі. Теми через CSS-змінні, скло через `--g-*`.
 - `src/content/probe.js` — інжектиться в iframe плеєрів (тільки якщо фрейм на anitube), шле `{__atp:'player', t, d, p}` у top.
 - `src/background.js` — native port `anitube_plus.bridge` (fallback: HTTP `127.0.0.1:6473`), реєстрація probe, статус для popup.
+  Ще перевірка оновлень: GitHub API releases/latest раз на 6 год (alarms), бейдж «●» біля іконки, панель у popup по кліку на версію. STORE-посилання в `background.js` заповнити після публікації.
 - `src/popup/` — 4 вкладки: Вигляд / Розкладка / Опції / Discord. **Висота popup ≤ 600px**, тест це перевіряє.
 - `src/setup/` — сторінка встановлення мосту (визначає ОС).
 - `bridge/anitube_bridge.py` — stdlib-only. Без аргументів встановлює себе (реєстр / NativeMessagingHosts для всіх браузерів). Від браузера працює в native-режимі. `--server` вмикає старий HTTP-режим, `--remove` видаляє.

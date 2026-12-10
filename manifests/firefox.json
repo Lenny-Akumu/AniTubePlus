@@ -9,6 +9,7 @@
   },
   "permissions": [
     "storage",
+    "alarms",
     "*://anitube.in.ua/*",
     "*://*.anitube.in.ua/*",
     "http://127.0.0.1/*",

@@ -10,7 +10,7 @@
       <span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
       <div>
         <div class="name">AniTube<b>+</b></div>
-        <div class="ver"><span id="ver">v1.11</span> · дизайн для anitube.in.ua</div>
+        <div class="ver"><button type="button" class="verbtn" id="ver" title="Оновлення">v1.11</button><i class="udot" id="udot" hidden></i> · дизайн для anitube.in.ua</div>
       </div>
     </div>
     <label class="switch" title="Увімкнути / вимкнути">
@@ -25,6 +25,16 @@
     <button data-tab="opts">Опції</button>
     <button data-tab="discord">Discord</button>
   </nav>
+
+  <div class="upd" id="updPanel" hidden>
+    <div class="upd-t" id="updTitle">Перевіряю…</div>
+    <div class="upd-n" id="updNotes" hidden></div>
+    <div class="upd-b">
+      <button type="button" class="ghost" id="updCheck">Перевірити</button>
+      <button type="button" class="go" id="updGo" hidden>Оновити</button>
+    </div>
+    <label class="row"><span><b>Автоперевірка</b><em>Раз на 6 годин, запит до GitHub</em></span><span class="switch sm"><input type="checkbox" data-opt="updateCheck"><span></span></span></label>
+  </div>
 
   <main id="panel">
     <div class="pane" data-pane="look">

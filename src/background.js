@@ -112,3 +112,82 @@ api.storage.onChanged.addListener((ch, area) => { if (area === 'local' && 'disco
 if (api.permissions.onAdded) api.permissions.onAdded.addListener(syncProbe);
 if (api.permissions.onRemoved) api.permissions.onRemoved.addListener(syncProbe);
 syncProbe();
+
+const REPO = 'Lenny-Akumu/AniTubePlus';
+const REL_URL = `https://github.com/${REPO}/releases/latest`;
+const STORE = { chrome: '', firefox: '' };
+const IS_FF = !!(globalThis.browser && globalThis.browser.runtime && globalThis.browser.runtime.getBrowserInfo);
+const act = api.action || api.browserAction;
+const newer = (a, b) => {
+  const x = String(a).split('.').map(n => parseInt(n) || 0), y = String(b).split('.').map(n => parseInt(n) || 0);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+};
+
+function badge(on) {
+  if (!act) return;
+  try {
+    act.setBadgeText({ text: on ? '●' : '' });
+    if (on) act.setBadgeBackgroundColor({ color: '#ff5a5f' });
+    if (on && act.setBadgeTextColor) act.setBadgeTextColor({ color: '#ffffff' });
+  } catch {}
+}
+
+async function checkUpdate(force) {
+  const { updateCheck, upd } = await api.storage.local.get({ updateCheck: true, upd: null });
+  if (!updateCheck && !force) { badge(false); return upd; }
+  if (!force && upd && Date.now() - upd.at < 6 * 3600e3) { badge(!!upd.newer); return upd; }
+  const cur = api.runtime.getManifest().version;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 8000);
+  let res;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, signal: ctrl.signal });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    const latest = String(j.tag_name || '').replace(/^v/i, '');
+    if (!/^\d+(\.\d+)*$/.test(latest)) throw new Error('tag');
+    res = { ok: true, cur, latest, newer: newer(latest, cur), url: j.html_url || REL_URL, notes: String(j.body || '').slice(0, 400), at: Date.now() };
+  } catch {
+    res = { ...(upd || {}), ok: false, cur, newer: upd ? newer(upd.latest, cur) : false, at: Date.now() };
+  } finally { clearTimeout(t); }
+  await api.storage.local.set({ upd: res });
+  badge(res.newer);
+  return res;
+}
+
+async function applyUpdate() {
+  const { upd } = await api.storage.local.get({ upd: null });
+  const page = (IS_FF ? STORE.firefox : STORE.chrome) || (upd && upd.url) || REL_URL;
+  const open = () => api.tabs.create({ url: page });
+  if (!api.runtime.requestUpdateCheck) { await open(); return { opened: true }; }
+  try {
+    const r = await new Promise(res => {
+      try { const p = api.runtime.requestUpdateCheck(v => res(v)); if (p && p.then) p.then(res, () => res(null)); } catch { res(null); }
+    });
+    const status = r && (r.status || r[0]);
+    if (status === 'update_available') {
+      if (api.runtime.onUpdateAvailable) api.runtime.onUpdateAvailable.addListener(() => api.runtime.reload());
+      setTimeout(() => api.runtime.reload(), 4000);
+      return { reloading: true };
+    }
+  } catch {}
+  await open();
+  return { opened: true };
+}
+
+api.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (!msg || !/^atp-update-/.test(msg.type || '')) return;
+  if (msg.type === 'atp-update-state') checkUpdate(false).then(reply);
+  else if (msg.type === 'atp-update-check') checkUpdate(true).then(reply);
+  else if (msg.type === 'atp-update-apply') applyUpdate().then(reply);
+  return true;
+});
+if (api.alarms) {
+  api.alarms.create('atp-upd', { periodInMinutes: 360 });
+  api.alarms.onAlarm.addListener(a => { if (a.name === 'atp-upd') checkUpdate(false); });
+}
+if (api.runtime.onStartup) api.runtime.onStartup.addListener(() => checkUpdate(false));
+if (api.runtime.onInstalled) api.runtime.onInstalled.addListener(() => checkUpdate(true));
+api.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.updateCheck) checkUpdate(false); });
+checkUpdate(false);

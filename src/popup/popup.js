@@ -1,5 +1,5 @@
 const api = globalThis.browser || globalThis.chrome;
-const DEF = { discord: false, discordClientId: '', discordButton: true, discordDisplay: 'name', enabled: true, theme: 'midnight', accent: '', layout: 'grid', pos: 'right', nav: 'top', island: false, navCompact: false, narrow: false, width: 0, glass: true, showSeason: true, showSidebar: true, compact: false, sticky: true };
+const DEF = { discord: false, discordClientId: '', discordButton: true, discordDisplay: 'name', enabled: true, theme: 'midnight', accent: '', layout: 'grid', pos: 'right', nav: 'top', island: false, navCompact: false, narrow: false, width: 0, glass: true, showSeason: true, showSidebar: true, compact: false, sticky: true, updateCheck: true };
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let S = { ...DEF };
@@ -175,3 +175,28 @@ $('#reset').addEventListener('click', () => save({ ...DEF }));
 })();
 
 try { const v = api.runtime.getManifest().version.split('.'); $('#ver').textContent = 'v' + (v[2] === '0' ? v.slice(0, 2) : v).join('.'); } catch {}
+
+let upd = null;
+function renderUpd() {
+  const up = !!(upd && upd.newer && S.updateCheck !== false);
+  $('#udot').hidden = !up;
+  $('#updGo').hidden = !up;
+  $('#updNotes').hidden = !up || !upd.notes;
+  $('#updNotes').textContent = up ? upd.notes : '';
+  $('#updTitle').textContent = !upd ? 'Перевіряю…' : up ? `Є оновлення: v${upd.latest}` : upd.ok === false && !upd.latest ? 'Не вдалося перевірити' : 'Остання версія';
+}
+async function checkUpd(force) {
+  $('#updTitle').textContent = 'Перевіряю…';
+  upd = await ask({ type: force ? 'atp-update-check' : 'atp-update-state' });
+  renderUpd();
+}
+$('#ver').addEventListener('click', () => { $('#updPanel').hidden = !$('#updPanel').hidden; });
+document.addEventListener('click', e => { if (!e.target.closest('#updPanel, #ver')) $('#updPanel').hidden = true; });
+$('#updCheck').addEventListener('click', () => checkUpd(true));
+$('#updGo').addEventListener('click', async () => {
+  $('#updTitle').textContent = 'Оновлюю…';
+  const r = await ask({ type: 'atp-update-apply' });
+  if (r && r.opened) window.close();
+});
+$('[data-opt="updateCheck"]').addEventListener('change', () => setTimeout(() => { renderUpd(); if (S.updateCheck) checkUpd(false); }, 60));
+checkUpd(false);
