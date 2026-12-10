@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>AniTube+ · Discord</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<div class="bg"></div>
+<main>
+  <header>
+    <img src="logo-512.png" alt="" class="logo">
+    <div>
+      <h1>Статус у Discord</h1>
+      <p>Друзі бачать, яке аніме ти дивишся, яку серію і скільки до кінця, як у Spotify.</p>
+    </div>
+  </header>
+
+  <section class="status">
+    <div class="st" id="stBridge"><i></i><span><b>Міст</b><em>перевіряю…</em></span></div>
+    <div class="st" id="stDiscord"><i></i><span><b>Discord</b><em>—</em></span></div>
+    <div class="st" id="stTime"><i></i><span><b>Таймлайн</b><em>—</em></span><button class="btn sm" id="grant" hidden>Дозволити</button></div>
+  </section>
+
+  <ol class="steps">
+    <li data-os="win">
+      <h2>Завантаж установник</h2>
+      <p>Один файл. Python і все потрібне він поставить сам, якщо їх ще нема.</p>
+      <a class="btn" href="https://github.com/Lenny-Akumu/AniTubePlus/releases/latest/download/AniTube-Bridge-Setup.cmd" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        Завантажити для Windows
+      </a>
+      <p class="muted">Браузер може попередити, що такий тип файлу небезпечний. Тисни «Зберегти» / «Keep»: всередині тільки цей міст, можеш відкрити файл блокнотом і глянути.</p>
+    </li>
+    <li data-os="win">
+      <h2>Двічі клацни по ньому</h2>
+      <div class="win">
+        <div class="win-step"><span>1</span><div>Відкрий «Завантаження» і запусти <b>AniTube-Bridge-Setup.cmd</b></div></div>
+        <div class="win-step"><span>2</span><div>Якщо Windows покаже синє вікно, тисни <b>Докладніше → Усе одно запустити</b></div></div>
+        <div class="win-step"><span>3</span><div>Дочекайся «Готово» і закрий вікно. Індикатор «Міст» вгорі стане зеленим</div></div>
+      </div>
+      <p class="muted">Це все. Далі браузер сам вмикає міст, коли ти дивишся аніме, і вимикає, коли закриваєш. В автозапуску нічого не висить.</p>
+    </li>
+    <li data-os="linux">
+      <h2>Завантаж установник</h2>
+      <p>Один файл. Якщо Python нема, він поставить його сам через pacman / apt / dnf і спитає пароль.</p>
+      <a class="btn" href="https://github.com/Lenny-Akumu/AniTubePlus/releases/latest/download/AniTube-Bridge-Setup.sh" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        Завантажити для Linux
+      </a>
+    </li>
+    <li data-os="linux">
+      <h2>Запусти його</h2>
+      <div class="win">
+        <div class="win-step"><span>1</span><div>У файловому менеджері: правий клік → <b>Властивості → Дозволити запуск</b>, потім двічі клацни</div></div>
+        <div class="win-step"><span>2</span><div>Або одна команда в терміналі, без chmod:</div></div>
+      </div>
+      <div class="cmd"><code id="cmd"></code><button class="btn sm ghost" id="copy">Копіювати</button></div>
+      <p class="muted">Це все. Далі браузер сам вмикає міст, коли ти дивишся аніме, і вимикає, коли закриваєш. Ніяких сервісів і автозапуску.</p>
+    </li>
+    <li data-os="mac">
+      <h2>Установник</h2>
+      <p>Один файл без залежностей, потрібен Python 3.8+.</p>
+      <a class="btn" id="dl" href="https://github.com/Lenny-Akumu/AniTubePlus/releases/latest/download/anitube_bridge.py" target="_blank" rel="noopener">Завантажити anitube_bridge.py</a>
+      <div class="cmd"><code id="cmdMac">python3 ~/Downloads/anitube_bridge.py</code></div>
+    </li>
+    <li>
+      <h2>Застосунок у Discord</h2>
+      <p>Відкрий <a href="https://discord.com/developers/applications" target="_blank">Developer Portal</a> → <b>New Application</b> → назва <b>AniTube+</b>. Ця назва буде в рядку «Дивиться AniTube+».</p>
+      <p>У <b>Rich Presence → Art Assets</b> завантаж <a href="logo-512.png" download="anitube-logo.png">цей логотип</a> з ключем <code>logo</code>.</p>
+      <label class="field"><span>Application ID з General Information</span><input id="cid" inputmode="numeric" placeholder="123456789012345678" spellcheck="false"></label>
+    </li>
+  </ol>
+
+  <p class="foot" data-os="mac">Видалити: <code id="rm"></code></p>
+  <p class="foot" data-os="linux">Видалити: запусти <b>AniTube-Bridge-Setup.sh</b> ще раз і вибери «Видалити».</p>
+  <p class="foot" data-os="win">Видалити: запусти <b>AniTube-Bridge-Setup.cmd</b> ще раз і вибери «2».</p>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

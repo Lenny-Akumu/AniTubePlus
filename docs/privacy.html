@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniTube+ — політика конфіденційності / Privacy policy</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1c1b22}h1,h2{line-height:1.25}code{background:#eee;padding:1px 5px;border-radius:4px}hr{margin:40px 0;border:0;border-top:1px solid #ddd}</style>
+</head>
+<body>
+<h1>AniTube+ — політика конфіденційності</h1>
+<p>Оновлено: 9 грудня 2026.</p>
+<p>AniTube+ — неофіційне розширення для браузера, яке змінює вигляд сайту anitube.in.ua і, за бажанням, показує в Discord, що ти дивишся. Розробник не збирає, не зберігає і не отримує жодних твоїх даних. У розширення нема серверів, акаунтів, аналітики, реклами чи трекерів.</p>
+<h2>Що зберігається</h2>
+<p>Тільки налаштування вигляду (тема, акцент, розкладка, опції) і Application ID Discord, який ти вводиш сам. Усе лежить у локальному сховищі браузера (<code>storage.local</code>) і нікуди не відправляється.</p>
+<h2>Перевірка оновлень</h2>
+<p>Раз на 6 годин розширення робить один запит до публічного API GitHub (<code>api.github.com</code>), щоб дізнатися номер останньої версії. Запит не містить жодних твоїх даних, GitHub бачить лише звичайні мережеві метадані (IP-адресу) за своєю <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">політикою</a>. Якщо є нова версія, біля іконки розширення з'являється крапка. Перевірку можна вимкнути перемикачем «Автоперевірка» (клік на номер версії у вікні розширення).</p>
+<h2>Статус у Discord (необов'язково)</h2>
+<p>Якщо ти вмикаєш цю функцію, розширення бере зі сторінки назву аніме, номер серії, озвучку, адресу постера, посилання на сторінку та хвилину відтворення. Ці дані передаються лише на твоєму комп'ютері: розширення → локальний міст (Native Messaging або <code>127.0.0.1:6473</code>) → Discord desktop через локальний IPC. Далі Discord показує їх у твоєму профілі за своїми правилами (<a href="https://discord.com/privacy">політика Discord</a>). Адресу постера Discord завантажує сам. Без твоєї дії, без встановленого мосту і без Application ID нічого не передається. Вимкнути можна в будь-який момент у вкладці Discord у вікні розширення.</p>
+<h2>Доступ до всіх сайтів (необов'язково)</h2>
+<p>Щоб бачити хвилину відтворення, розширенню потрібен доступ до плеєрів у iframe на інших доменах. Дозвіл запитується окремою кнопкою, його можна не давати або відкликати. Скрипт у фреймі працює тільки на сторінках, відкритих з anitube.in.ua, і читає лише стан відеоелемента (час, тривалість, пауза).</p>
+<h2>Міст для Discord</h2>
+<p>Міст — окрема програма (Python, відкритий код), яка завантажується з GitHub Releases за твоєю дією. Вона слухає тільки <code>127.0.0.1</code> і розмовляє тільки з локальним Discord.</p>
+<h2>Контакти</h2>
+<p>Питання та зауваження: <a href="https://github.com/Lenny-Akumu/AniTubePlus/issues">GitHub Issues</a>.</p>
+<hr>
+<h1>AniTube+ — Privacy policy</h1>
+<p>Updated: 9 December 2026.</p>
+<p>AniTube+ is an unofficial browser extension that restyles anitube.in.ua and can optionally show what you are watching in Discord. The developer does not collect, store or receive any of your data. The extension has no servers, accounts, analytics, ads or trackers.</p>
+<h2>What is stored</h2>
+<p>Only appearance settings (theme, accent, layout, options) and the Discord Application ID you type in yourself. It stays in the browser's local storage (<code>storage.local</code>) and is never sent anywhere.</p>
+<h2>Update check</h2>
+<p>Every 6 hours the extension makes one request to the public GitHub API (<code>api.github.com</code>) to learn the latest version number. The request carries none of your data; GitHub sees ordinary network metadata (IP address) under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. When a newer version exists, a dot appears next to the extension icon. You can turn it off with the "Auto-check" switch (click the version number in the popup).</p>
+<h2>Discord status (optional)</h2>
+<p>If you enable it, the extension reads the anime title, episode number, voice-over, poster URL, page URL and playback position from the page. This data moves only on your computer: extension → local bridge (Native Messaging or <code>127.0.0.1:6473</code>) → Discord desktop over local IPC. Discord then displays it on your profile under its own policy (<a href="https://discord.com/privacy">Discord Privacy Policy</a>). Discord fetches the poster image itself. Nothing is transmitted without your action, an installed bridge and an Application ID. You can turn it off at any time in the Discord tab of the popup.</p>
+<h2>Access to all sites (optional)</h2>
+<p>To show playback position, the extension needs access to player iframes hosted on other domains. The permission is requested by a separate button and can be declined or revoked. The frame script only runs in pages embedded from anitube.in.ua and reads only the video element state (time, duration, paused).</p>
+<h2>Discord bridge</h2>
+<p>The bridge is a separate open-source Python program downloaded from GitHub Releases on your action. It listens only on <code>127.0.0.1</code> and talks only to the local Discord client.</p>
+<h2>Contact</h2>
+<p>Questions: <a href="https://github.com/Lenny-Akumu/AniTubePlus/issues">GitHub Issues</a>.</p>
+</body>
+</html>

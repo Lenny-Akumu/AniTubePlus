@@ -1,0 +1,62 @@
+{
+  "manifest_version": 2,
+  "name": "AniTube+",
+  "version": "1.11.0",
+  "description": "Сучасний дизайн для AniTube: теми, розкладки, рідке скло і статус у Discord.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "*://anitube.in.ua/*",
+    "*://*.anitube.in.ua/*",
+    "http://127.0.0.1/*",
+    "nativeMessaging"
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AniTube+",
+    "default_icon": {
+      "48": "icons/icon.svg"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://anitube.in.ua/*",
+        "*://*.anitube.in.ua/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anitube-plus@lenny.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": [
+          "browsingActivity"
+        ]
+      }
+    }
+  },
+  "optional_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
+}
