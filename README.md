@@ -25,7 +25,7 @@
 
 | Браузер | Файл | Як поставити |
 |---|---|---|
-| Chrome, Edge, Brave, Opera, Opera GX, Vivaldi | `AniTube-plus-<версія>-chromium.zip` | Розпакуй архів. Відкрий сторінку розширень (`chrome://extensions`, `edge://extensions`, `opera://extensions`), увімкни режим розробника, натисни «Завантажити розпаковане» і вибери розпаковану папку |
+| Chrome, Edge, Brave, Opera, Opera GX, Vivaldi | `AniTube-plus-<версія>-chromium-sideload.zip` | Розпакуй архів. Відкрий сторінку розширень (`chrome://extensions`, `edge://extensions`, `opera://extensions`), увімкни режим розробника, натисни «Завантажити розпаковане» і вибери розпаковану папку |
 | Firefox і браузери на його основі: Zen, LibreWolf, Waterfox, Floorp (потрібна база Firefox 140+) | `AniTube-plus-<версія>-firefox.zip` | `about:debugging` → «Цей Firefox» → «Завантажити тимчасовий додаток» → вибери zip або `manifest.json` з нього. Тимчасово: після перезапуску браузера доведеться додати знову, поки розширення нема в Firefox Add-ons |
 | Windows, для статусу в Discord | `AniTube-Bridge-Setup.cmd` | Двічі клацни по файлу |
 | Linux, для статусу в Discord | `AniTube-Bridge-Setup.sh` | `bash AniTube-Bridge-Setup.sh` |
@@ -33,7 +33,7 @@
 
 Файли мосту потрібні тільки для статусу в Discord. Без них решта розширення працює як є. Сторінка встановлення мосту відкривається з вкладки Discord у вікні розширення і сама підказує файл під твою ОС.
 
-> Розпаковане розширення з релізу не має фіксованого ID, тому міст Discord його не впізнає. Для Discord постав версію з магазину або збери розширення сам (`python build.py`, ID зберігається) і завантаж `dist/chromium`.
+> Файл `-chromium-sideload.zip` має фіксований ID, тому міст Discord його впізнає. Файл `-chromium.zip` без `key` призначений для Chrome Web Store.
 
 ### Для розробки
 
