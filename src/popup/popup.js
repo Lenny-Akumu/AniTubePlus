@@ -29,6 +29,7 @@ const onColor = hex => {
 
 function render() {
   const root = document.documentElement;
+  root.classList.toggle('android', /Android/i.test(navigator.userAgent));
   root.dataset.theme = S.theme;
   root.classList.toggle('custom', !!S.accent);
   if (S.accent) {
