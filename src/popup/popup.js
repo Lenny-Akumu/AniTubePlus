@@ -1,5 +1,6 @@
 const api = globalThis.browser || globalThis.chrome;
 const DEF = { discord: false, discordClientId: '', discordButton: true, discordDisplay: 'name', enabled: true, theme: 'midnight', accent: '', layout: 'grid', pos: 'right', nav: 'top', island: false, navCompact: false, narrow: false, width: 0, glass: true, showSeason: true, showSidebar: true, compact: false, sticky: true, updateCheck: true };
+const APP_ID = '1582268036214423685';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let S = { ...DEF };
@@ -121,7 +122,6 @@ async function refreshDiscord() {
   el.className = '';
   bridgeOk = !!(st && st.ok);
   if (!bridgeOk) { el.textContent = 'Міст не встановлено'; el.classList.add('bad'); }
-  else if (!S.discordClientId) { el.textContent = 'Міст працює · встав Application ID'; }
   else if (!st.connected) { el.textContent = 'Міст працює · Discord не знайдено'; el.classList.add('bad'); }
   else { el.textContent = 'Підключено' + (st.user ? ' · ' + st.user : ''); el.classList.add('ok'); }
   granted = await api.permissions.contains(ALL).catch(() => false);
@@ -148,10 +148,16 @@ async function refreshDiscord() {
   $('#dcBtn').hidden = S.discordButton === false || !granted || !bridgeOk;
   $('.dc-times').hidden = !granted || !bridgeOk;
 }
+$('[data-opt="discord"]').addEventListener('change', async e => {
+  if (!e.target.checked) return;
+  await refreshDiscord();
+  if (!bridgeOk) { api.tabs.create({ url: api.runtime.getURL('setup/setup.html') }); window.close(); }
+});
 $('#dcId').addEventListener('input', e => {
   const v = e.target.value.replace(/\D/g, '');
   e.target.classList.toggle('bad', !!v && (v.length < 15 || v.length > 21));
   if (v.length >= 15 && v.length <= 21) save({ discordClientId: v });
+  else if (!v) save({ discordClientId: '' });
 });
 $('#dcDisplay').addEventListener('click', e => { const b = e.target.closest('button'); if (b) save({ discordDisplay: b.dataset.display }); });
 $('#dcGrant').addEventListener('click', async () => {

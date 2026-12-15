@@ -16,7 +16,6 @@ async function tick() {
   if (st && st.ok) mark('#stBridge', true, st.mode === 'http' ? 'працює (вручну)' : 'встановлено');
   else mark('#stBridge', false, 'не встановлено');
   if (!st || !st.ok) mark('#stDiscord', null, '—');
-  else if (!s.discordClientId) mark('#stDiscord', null, 'встав Application ID');
   else if (st.connected) mark('#stDiscord', true, st.user || 'підключено');
   else mark('#stDiscord', false, 'відкрий Discord desktop');
   const granted = await api.permissions.contains(ALL).catch(() => false);
@@ -47,6 +46,7 @@ $('#cid').addEventListener('input', e => {
   const good = v.length >= 15 && v.length <= 21;
   e.target.classList.toggle('saved', good);
   if (good) api.storage.local.set({ discordClientId: v, discord: true });
+  else if (!v) api.storage.local.set({ discordClientId: '' });
 });
 $('#grant').addEventListener('click', async () => {
   if (await api.permissions.request(ALL).catch(() => false)) await ask({ type: 'atp-sync-probe' });
