@@ -10,7 +10,7 @@ html.custom { --accent: var(--user-accent); --on-accent: var(--user-on-accent); 
 
 * { box-sizing: border-box; }
 body {
-  width: 360px; margin: 0; background: var(--bg); color: var(--text);
+  width: 360px; max-width: 100%; margin: 0; background: var(--bg); color: var(--text);
   font: 13px/1.45 Inter, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -194,3 +194,6 @@ html[data-theme="light"] .dc-grant { background: rgba(0,0,0,.05); }
 .adv summary::-webkit-details-marker { display: none; }
 .adv summary::before { content: "▸ "; }
 .adv[open] summary::before { content: "▾ "; }
+
+html.android body { width: auto; }
+html.android [data-tab="discord"], html.android [data-pane="discord"] { display: none !important; }
