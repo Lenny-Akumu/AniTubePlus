@@ -31,6 +31,13 @@ def main():
             m = json.loads(mf.read_text(encoding="utf-8"))
             m.pop("key", None)
             mf.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            side = DIST / "chromium-sideload"
+            shutil.copytree(SRC, side, ignore=shutil.ignore_patterns(".DS_Store"))
+            shutil.copy(ROOT / "manifests" / "chromium.json", side / "manifest.json")
+            shutil.copy(BRIDGE / "logo-512.png", side / "setup")
+            sv = json.loads((side / "manifest.json").read_text(encoding="utf-8"))["version"]
+            shutil.make_archive(str(DIST / f"AniTube-plus-{sv}-chromium-sideload"), "zip", side)
+            shutil.rmtree(side)
         if a.zip or a.store:
             ver = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["version"]
             shutil.make_archive(str(DIST / f"AniTube-plus-{ver}-{target}"), "zip", out)

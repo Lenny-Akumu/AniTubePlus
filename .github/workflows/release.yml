@@ -1,7 +1,9 @@
 name: release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['manifests/firefox.json']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -9,12 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: v
+        run: echo "tag=v$(python3 -c "import json;print(json.load(open('manifests/firefox.json'))['version'])")" >> "$GITHUB_OUTPUT"
+      - id: ex
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ex.outputs.skip != '1'
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python build.py --store
-      - uses: softprops/action-gh-release@v2
+      - if: steps.ex.outputs.skip != '1'
+        run: python build.py --store
+      - if: steps.ex.outputs.skip != '1'
+        uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: |
             dist/release/*
