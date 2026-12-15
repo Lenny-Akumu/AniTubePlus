@@ -66,10 +66,12 @@
       <div class="cmd"><code id="cmdMac">python3 ~/Downloads/anitube_bridge.py</code></div>
     </li>
     <li>
-      <h2>Застосунок у Discord</h2>
-      <p>Відкрий <a href="https://discord.com/developers/applications" target="_blank">Developer Portal</a> → <b>New Application</b> → назва <b>AniTube+</b>. Ця назва буде в рядку «Дивиться AniTube+».</p>
-      <p>У <b>Rich Presence → Art Assets</b> завантаж <a href="logo-512.png" download="anitube-logo.png">цей логотип</a> з ключем <code>logo</code>.</p>
-      <label class="field"><span>Application ID з General Information</span><input id="cid" inputmode="numeric" placeholder="123456789012345678" spellcheck="false"></label>
+      <h2>Увімкни статус</h2>
+      <p>Відкрий Discord desktop і ввімкни «Статус у Discord» у вікні розширення. Більше нічого налаштовувати не треба.</p>
+      <details class="adv"><summary>Свій застосунок Discord (необов'язково)</summary>
+        <p>Якщо хочеш своє ім'я в рядку «Дивиться …»: відкрий <a href="https://discord.com/developers/applications" target="_blank">Developer Portal</a> → <b>New Application</b>, у <b>Rich Presence → Art Assets</b> завантаж <a href="logo-512.png" download="anitube-logo.png">цей логотип</a> з ключем <code>logo</code> і встав Application ID.</p>
+        <label class="field"><span>Application ID</span><input id="cid" inputmode="numeric" placeholder="порожньо = AniTube+" spellcheck="false"></label>
+      </details>
     </li>
   </ol>
 

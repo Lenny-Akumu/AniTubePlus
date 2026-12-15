@@ -830,7 +830,7 @@
       position: ps ? Math.floor(ps.t + (ps.p ? 0 : (Date.now() - ps.at) / 1000)) : null,
       duration: ps && isFinite(ps.d) ? Math.floor(ps.d) : null,
       paused: ps ? ps.p : null,
-      clientId: S.discordClientId || '', showButton: S.discordButton !== false, display: S.discordDisplay || 'name'
+      clientId: S.discordClientId || '1582268036214423685', showButton: S.discordButton !== false, display: S.discordDisplay || 'name'
     };
     const key = JSON.stringify({ ...data, position: data.position == null ? null : Math.round(data.position / 10) });
     if (key === lastSent && Date.now() - lastSentAt < 15000) return;

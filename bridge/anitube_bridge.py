@@ -23,6 +23,7 @@ WIN = sys.platform == "win32"
 MAC = sys.platform == "darwin"
 HOST_NAME = "anitube_plus.bridge"
 FIREFOX_ID = "anitube-plus@lenny.dev"
+DEFAULT_CLIENT_ID = "1582268036214423685"
 CHROME_IDS = ["cfamphkneajpcfjbgeacdilamhehkkbf"]
 LOG_FILE = None
 
@@ -189,7 +190,7 @@ class Presence:
 
     def update(self, payload):
         with self.lock:
-            cid = str(payload.get("clientId") or "").strip()
+            cid = str(payload.get("clientId") or "").strip() or DEFAULT_CLIENT_ID
             if cid.isdigit():
                 self.client_id = cid
             key = (payload.get("url"), payload.get("episode"))

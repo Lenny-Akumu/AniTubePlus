@@ -6,13 +6,9 @@
 
 Потрібен Python 3.8+. Залежностей немає.
 
-## 1. Застосунок у Discord (один раз)
+## 1. Застосунок у Discord
 
-1. Відкрий https://discord.com/developers/applications → **New Application** → назва **AniTube+**.
-   Саме ця назва буде в рядку «Дивиться AniTube+».
-2. На сторінці **General Information** скопіюй **Application ID**.
-3. **Rich Presence → Art Assets** → завантаж `logo-512.png` з ключем **`logo`**. Це маленька іконка біля постера.
-4. Встав Application ID у розширенні: AniTube+ → вкладка **Discord**.
+Нічого створювати не треба: розширення використовує спільний застосунок **AniTube+**. Свій (щоб змінити ім'я в «Дивиться …») можна задати у вікні розширення: вкладка **Discord → Розширене**, або змінною `ATP_CLIENT_ID`. Для свого застосунку завантаж `logo-512.png` в **Rich Presence → Art Assets** з ключем **`logo`**.
 
 ## 2. Запуск
 

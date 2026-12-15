@@ -45,3 +45,6 @@ header p { margin: 4px 0 0; color: var(--muted); }
 .win-step b { color: var(--text); }
 [hidden] { display: none !important; }
 .win-step > div { flex: 1; min-width: 0; }
+
+.adv summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+.adv[open] summary { margin-bottom: 8px; }

@@ -188,3 +188,9 @@ html[data-theme="light"] .dc-grant { background: rgba(0,0,0,.05); }
 .upd-b button[hidden] { display: none; }
 .upd-b .go { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .upd .row { padding: 6px 0 0; border-top: 1px solid var(--border); margin-top: 8px; }
+
+.adv { padding: 2px 0; }
+.adv summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 600; list-style: none; padding: 4px 0; }
+.adv summary::-webkit-details-marker { display: none; }
+.adv summary::before { content: "▸ "; }
+.adv[open] summary::before { content: "▾ "; }
