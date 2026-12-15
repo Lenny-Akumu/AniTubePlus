@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AniTube+",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Сучасний дизайн для AniTube: теми, розкладки, рідке скло і статус у Discord.",
   "icons": {
     "48": "icons/icon.svg",
