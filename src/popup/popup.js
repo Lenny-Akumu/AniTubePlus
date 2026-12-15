@@ -122,7 +122,11 @@ async function refreshDiscord() {
   const el = $('#dcStatus');
   el.className = '';
   bridgeOk = !!(st && st.ok);
-  if (!bridgeOk) { el.textContent = 'Міст не встановлено'; el.classList.add('bad'); }
+  if (!bridgeOk) {
+    el.textContent = 'Міст не встановлено';
+    el.classList.add('bad');
+    if (st && st.error) { const sm = document.createElement('small'); sm.textContent = st.error; sm.style.cssText = 'display:block;font-size:10px;opacity:.75;word-break:break-word'; el.append(sm); }
+  }
   else if (!st.connected) { el.textContent = 'Міст працює · Discord не знайдено'; el.classList.add('bad'); }
   else { el.textContent = 'Підключено' + (st.user ? ' · ' + st.user : ''); el.classList.add('ok'); }
   granted = await api.permissions.contains(ALL).catch(() => false);
